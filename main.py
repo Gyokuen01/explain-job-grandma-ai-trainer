@@ -9,6 +9,10 @@ LINE = (
 
 
 def main() -> None:
+    # Guard the gate: one sentence, at most 25 words, 1-200 characters.
+    assert LINE.endswith(".'") and LINE.count(".") == 1
+    assert len(LINE.split()) <= 25
+    assert 1 <= len(LINE) <= 200
     try:
         os.makedirs("/output", exist_ok=True)
         path = "/output/entry.txt"
